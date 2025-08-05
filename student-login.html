@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Student Login - ONESMOS NESIB ACADEMY</title>
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  .login-container {
+    max-width: 380px;
+    margin: 80px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  }
+  body.dark-mode .login-container {
+    background: #263238;
+    color: #b0bec5;
+  }
+  h2 {
+    margin-bottom: 25px;
+    color: #004d40;
+    text-align: center;
+  }
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1.8px solid #004d40;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+  button.login-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #00796b;
+    border: none;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button.login-btn:hover {
+    background-color: #004d40;
+  }
+  .error-message {
+    color: red;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: none;
+  }
+  .forgot-pass {
+    text-align: center;
+    margin-top: 15px;
+  }
+  .forgot-pass a {
+    color: #004d40;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .forgot-pass a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <ul class="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="academics.html">Academics</a></li>
+      <li><a href="student-login.html" class="active">Student Login</a></li>
+      <li><a href="admin-login.html">Admin Login</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="login-container">
+    <h2>Student Login</h2>
+    <div id="error" class="error-message"></div>
+    <form id="studentLoginForm">
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+    <div class="forgot-pass">
+      <a href="#" onclick="alert('Please contact admin to reset your password.')">Forgot Password?</a>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Simple demo login with predefined student users
+  const students = {
+    "Amanuel": "1234",
+    "Zenab": "abcd",
+    "Hunde": "pass123",
+    "Abakabegna": "qwerty",
+    "Israel": "letmein",
+    "Marsimoi": "welcome",
+    "Latera": "password"
+  };
+
+  const form = document.getElementById('studentLoginForm');
+  const errorDiv = document.getElementById('error');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    if(students[username] && students[username] === password) {
+      // Save logged-in user to localStorage for demo
+      localStorage.setItem('studentUser', username);
+      window.location.href = 'student-dashboard.html';
+    } else {
+      errorDiv.style.display = 'block';
+      errorDiv.textContent = 'Invalid username or password.';
+    }
+  });
+
+  // Redirect if already logged in
+  if(localStorage.getItem('studentUser')){
+    window.location.href = 'student-dashboard.html';
+  }
+</script>
+
+</body>
+</html>

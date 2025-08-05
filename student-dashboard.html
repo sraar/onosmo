@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Dashboard | Onesmos Nesib Academy</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f9f9f9;
+    }
+    header {
+      background-color: #001f3f;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav.main-nav {
+      background-color: #1a1a1a;
+      padding: 15px 0;
+      text-align: center;
+    }
+    nav.main-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav.main-nav ul li {
+      display: inline-block;
+      margin: 0 15px;
+    }
+    nav.main-nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+    nav.main-nav ul li a:hover {
+      color: #00ffcc;
+    }
+    .dashboard-container {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    h2 {
+      color: #001f3f;
+    }
+    .section {
+      margin-bottom: 2.5rem;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+    .subject-links a {
+      padding: 0.5rem 1rem;
+      margin: 0.5rem;
+      border-radius: 6px;
+      border: 1px solid #0074D9;
+      color: #0074D9;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .subject-links a:hover {
+      background-color: #0074D9;
+      color: white;
+    }
+    .practice-section {
+      padding: 30px 0 0 0;
+    }
+    .subject-box {
+      background-color: #f0f8ff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    .subject-box h3 {
+      cursor: pointer;
+      color: #1a73e8;
+      margin: 0;
+      user-select: none;
+    }
+    .subject-box ol {
+      margin-top: 10px;
+      display: none;
+      padding-left: 20px;
+    }
+    .subject-box ol li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="main-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="academics.html">Academics</a></li>
+      <li><a href="student-login.html">Student Login</a></li>
+      <li><a href="admin-login.html">Admin Login</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="#practice-questions">Practice Questions</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>Welcome to Student Dashboard</h1>
+    <p>Access your books, worksheets, practice exams, and questions</p>
+  </header>
+
+  <div class="dashboard-container">
+
+    <!-- 1. PDF Book Preview -->
+    <div class="section">
+      <h2>📘 Preview Subject Books</h2>
+      <div class="subject-links">
+        <a href="https://example.com/math-book.pdf" target="book-viewer">Math</a>
+        <a href="https://example.com/biology-book.pdf" target="book-viewer">Biology</a>
+        <a href="https://example.com/english-book.pdf" target="book-viewer">English</a>
+      </div>
+      <iframe name="book-viewer" title="Book Preview"></iframe>
+    </div>
+
+    <!-- 2. Worksheet Preview -->
+    <div class="section">
+      <h2>📄 Worksheets (Preview Only)</h2>
+      <div class="subject-links">
+        <a href="https://example.com/math-worksheet.pdf" target="worksheet-viewer">Math</a>
+        <a href="https://example.com/agriculture-worksheet.pdf" target="worksheet-viewer">Agriculture</a>
+        <a href="https://example.com/physics-worksheet.pdf" target="worksheet-viewer">Physics</a>
+      </div>
+      <iframe name="worksheet-viewer" title="Worksheet Preview"></iframe>
+    </div>
+
+    <!-- 3. Practice Exams -->
+    <div class="section">
+      <h2>📝 Practice Exams</h2>
+      <div class="subject-links">
+        <a href="https://example.com/chemistry-practice.pdf" target="exam-viewer">Chemistry</a>
+        <a href="https://example.com/ict-practice.pdf" target="exam-viewer">ICT</a>
+        <a href="https://example.com/afaan-oromo-practice.pdf" target="exam-viewer">Afaan Oromo</a>
+      </div>
+      <iframe name="exam-viewer" title="Exam Preview"></iframe>
+    </div>
+
+    <!-- 4. Practice Questions -->
+    <section id="practice-questions" class="practice-section">
+      <h2>📚 Practice Exam Questions</h2>
+
+      <!-- Physics Questions -->
+      <div class="subject-box">
+        <h3 onclick="toggleList('physicsList')">Physics (Click to View Questions)</h3>
+        <ol id="physicsList" class="question-list">
+          <li>What is Newton’s First Law of Motion?</li>
+          <li>Define inertia.</li>
+          <li>What is the unit of force?</li>
+          <li>State Ohm’s Law.</li>
+          <li>Define energy and its types.</li>
+          <li>What is the difference between speed and velocity?</li>
+          <li>Give examples of scalar and vector quantities.</li>
+          <li>Explain kinetic energy and give formula.</li>
+          <li>What is the SI unit of power?</li>
+          <li>What causes acceleration?</li>
+          <li>What is pressure and its unit?</li>
+          <li>Define refraction of light.</li>
+          <li>What is a concave mirror?</li>
+          <li>Give two applications of lenses.</li>
+          <li>What is electromagnetism?</li>
+          <li>State the laws of reflection.</li>
+          <li>What is the difference between mass and weight?</li>
+          <li>What is uniform motion?</li>
+          <li>Define momentum.</li>
+          <li>What is gravitational potential energy?</li>
+        </ol>
+      </div>
+
+      <!-- Chemistry Questions -->
+      <div class="subject-box">
+        <h3 onclick="toggleList('chemistryList')">Chemistry (Click to View Questions)</h3>
+        <ol id="chemistryList" class="question-list">
+          <li>Define atom and molecule.</li>
+          <li>What is an ion?</li>
+          <li>Give the atomic number of Oxygen.</li>
+          <li>State the law of conservation of mass.</li>
+          <li>Define valency.</li>
+          <li>What is a chemical bond?</li>
+          <li>What is the pH of pure water?</li>
+          <li>Define acid and base with examples.</li>
+          <li>What is electrolysis?</li>
+          <li>Give two types of chemical reactions.</li>
+          <li>What is periodicity in periodic table?</li>
+          <li>Define oxidation and reduction.</li>
+          <li>What are isotopes?</li>
+          <li>State Avogadro’s number.</li>
+          <li>What is the molar mass of H<sub>2</sub>O?</li>
+          <li>Define endothermic and exothermic reaction.</li>
+          <li>What is a catalyst?</li>
+          <li>Give the formula of sodium chloride.</li>
+          <li>What is covalent bonding?</li>
+          <li>What are noble gases?</li>
+        </ol>
+      </div>
+
+      <!-- Biology Questions -->
+      <div class="subject-box">
+        <h3 onclick="toggleList('biologyList')">Biology (Click to View Questions)</h3>
+        <ol id="biologyList" class="question-list">
+          <li>What is the basic unit of life?</li>
+          <li>Define photosynthesis.</li>
+          <li>What is a cell membrane?</li>
+          <li>List three parts of a plant cell.</li>
+          <li>What is the function of mitochondria?</li>
+          <li>Define respiration.</li>
+          <li>What is transpiration?</li>
+          <li>What is the function of red blood cells?</li>
+          <li>Define reproduction.</li>
+          <li>What is heredity?</li>
+          <li>What is DNA?</li>
+          <li>Define genes.</li>
+          <li>What is the function of the heart?</li>
+          <li>What is osmosis?</li>
+          <li>Give an example of an organ system.</li>
+          <li>What is a vertebrate?</li>
+          <li>What is the difference between asexual and sexual reproduction?</li>
+          <li>Define mutation.</li>
+          <li>What is the function of enzymes?</li>
+          <li>What is ecology?</li>
+        </ol>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    function toggleList(id) {
+      const list = document.getElementById(id);
+      list.style.display = list.style.display === 'none' ? 'block' : 'none';
+    }
+  </script>
+
+</body>
+</html>

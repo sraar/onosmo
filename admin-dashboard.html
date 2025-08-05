@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin Dashboard - ONESMOS NESIB ACADEMY</title>
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 15px;
+  }
+  h1 {
+    color: #004d40;
+  }
+  body.dark-mode h1 {
+    color: #a5d6a7;
+  }
+  .logout-btn {
+    float: right;
+    background-color: #b71c1c;
+    color: white;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .logout-btn:hover {
+    background-color: #7f0000;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 25px;
+  }
+  table, th, td {
+    border: 1.5px solid #004d40;
+  }
+  body.dark-mode table, body.dark-mode th, body.dark-mode td {
+    border-color: #a5d6a7;
+  }
+  th, td {
+    padding: 12px;
+    text-align: center;
+  }
+  th {
+    background-color: #00796b;
+    color: white;
+  }
+  body.dark-mode th {
+    background-color: #004d40;
+  }
+  input[type="text"], input[type="number"], input[type="password"] {
+    width: 100%;
+    padding: 6px 8px;
+    margin: 3px 0;
+    border-radius: 4px;
+    border: 1.5px solid #004d40;
+    font-size: 1rem;
+  }
+  button.save-btn {
+    background-color: #00796b;
+    color: white;
+    border: none;
+    padding: 7px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button.save-btn:hover {
+    background-color: #004d40;
+  }
+  .section-title {
+    margin-top: 40px;
+    margin-bottom: 12px;
+    color: #004d40;
+  }
+  body.dark-mode .section-title {
+    color: #a5d6a7;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <ul class="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="academics.html">Academics</a></li>
+      <li><a href="student-login.html">Student Login</a></li>
+      <li><a href="admin-login.html" class="active">Admin Login</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><button class="logout-btn" id="logoutBtn">Logout</button></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1>Admin Dashboard</h1>
+
+  <section>
+    <h2 class="section-title">Manage Students & Grades</h2>
+    <table id="studentsTable">
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Username</th>
+          <th>1st Midterm (20)</th>
+          <th>2nd Midterm (20)</th>
+          <th>Final Exam (60)</th>
+          <th>Average (%)</th>
+          <th>Pass/Fail</th>
+          <th>Update Grades</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Dynamically filled -->
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 class="section-title">Manage Student Passwords</h2>
+    <table id="passwordTable">
+      <thead>
+        <tr>
+          <th>Student Username</th>
+          <th>Current Password</th>
+          <th>New Password</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Dynamically filled -->
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+  // Check admin login
+  if(!localStorage.getItem('adminUser')){
+    alert('Please login as admin first.');
+    window.location.href = 'admin-login.html';
+  }
+
+  // Sample student data
+  let students = [
+    { name: "Amanuel Tolessa", username: "Amanuel", password: "1234", grades: { mid1: 18, mid2: 17, final: 50 } },
+    { name: "Zenab Fikradin", username: "Zenab", password: "abcd", grades: { mid1: 16, mid2: 15, final: 45 } },
+    { name: "Hunde Dereje", username: "Hunde", password: "pass123", grades: { mid1: 15, mid2: 14, final: 40 } },
+    { name: "Abakabegna Teshome", username: "Abakabegna", password: "qwerty", grades: { mid1: 17, mid2: 16, final: 52 } },
+    { name: "Israel Mengistu", username: "Israel", password: "letmein", grades: { mid1: 19, mid2: 18, final: 55 } },
+    { name: "Marsimoi Ababe", username: "Marsimoi", password: "welcome", grades: { mid1: 14, mid2: 14, final: 43 } },
+    { name: "Latera Kefalew", username: "Latera", password: "password", grades: { mid1: 18, mid2: 17, final: 49 } }
+  ];
+
+  const studentsTableBody = document.querySelector('#studentsTable tbody');
+  const passwordTableBody = document.querySelector('#passwordTable tbody');
+
+  function renderStudents() {
+    studentsTableBody.innerHTML = '';
+    students.forEach((student, index) => {
+      const avg = ((student.grades.mid1 + student.grades.mid2 + student.grades.final) / 100) * 100;
+      const passFail = avg >= 60 ? "Pass" : "Fail";
+
+      studentsTableBody.innerHTML += `
+        <tr>
+          <td>${student.name}</td>
+          <td>${student.username}</td>
+          <td><input type="number" min="0" max="20" value="${student.grades.mid1}" data-index="${index}" data-field="mid1" /></td>
+          <td><input type="number" min="0" max="20" value="${student.grades.mid2}" data-index="${index}" data-field="mid2" /></td>
+          <td><input type="number" min="0" max="60" value="${student.grades.final}" data-index="${index}" data-field="final" /></td>
+          <td>${avg.toFixed(1)}%</td>
+          <td>${passFail}</td>
+          <td><button class="save-btn" data-index="${index}">Save</button></td>
+        </tr>
+      `;
+    });
+
+    // Attach save event listeners
+    document.querySelectorAll('.save-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-index'));
+        const mid1Input = studentsTableBody.querySelector(`input[data-index="${idx}"][data-field="mid1"]`);
+        const mid2Input = studentsTableBody.querySelector(`input[data-index="${idx}"][data-field="mid2"]`);
+        const finalInput = studentsTableBody.querySelector(`input[data-index="${idx}"][data-field="final"]`);
+
+        // Validate input ranges
+        if(mid1Input.value < 0 || mid1Input.value > 20 || mid2Input.value < 0 || mid2Input.value > 20 || finalInput.value < 0 || finalInput.value > 60) {
+          alert('Please enter valid marks within allowed ranges.');
+          return;
+        }
+
+        // Update grades
+        students[idx].grades.mid1 = Number(mid1Input.value);
+        students[idx].grades.mid2 = Number(mid2Input.value);
+        students[idx].grades.final = Number(finalInput.value);
+        alert(`Grades updated for ${students[idx].name}`);
+
+        renderStudents();
+      });
+    });
+  }
+
+  function renderPasswords() {
+    passwordTableBody.innerHTML = '';
+    students.forEach((student, index) => {
+      passwordTableBody.innerHTML += `
+        <tr>
+          <td>${student.username}</td>
+          <td>${student.password}</td>
+          <td><input type="password" placeholder="New Password" id="newPass${index}" /></td>
+          <td><button class="save-btn" data-index="${index}" id="passSave${index}">Change Password</button></td>
+        </tr>
+      `;
+    });
+
+    students.forEach((student, index) => {
+      document.getElementById(`passSave${index}`).addEventListener('click', () => {
+        const newPassInput = document.getElementById(`newPass${index}`);
+        const newPass = newPassInput.value.trim();
+        if(newPass.length < 4) {
+          alert('Password must be at least 4 characters.');
+          return;
+        }
+        students[index].password = newPass;
+        alert(`Password changed for ${students[index].username}`);
+        renderPasswords();
+      });
+    });
+  }
+
+  renderStudents();
+  renderPasswords();
+
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('adminUser');
+    window.location.href = 'admin-login.html';
+  });
+</script>
+
+</body>
+</html>
